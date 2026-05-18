@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "drawix-8908e"
+  },
+  "targets": {
+    "drawix-8908e": {
+      "hosting": {
+        "web": ["drawix-8908e"]
+      }
+    }
+  }
+}
+

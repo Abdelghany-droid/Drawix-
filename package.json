@@ -1,0 +1,24 @@
+{
+  "name": "shutter-studio-collaborative-art-wall",
+  "version": "1.0.0",
+  "description": "Shutter Studio - Collaborative Art Wall (monorepo)",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n WEB,SERVER -c magenta,cyan \"npm run dev -w @shutter-studio/web\" \"npm run dev -w @shutter-studio/server\"",
+    "dev:web": "npm run dev -w @shutter-studio/web",
+    "dev:server": "npm run dev -w @shutter-studio/server",
+    "build": "npm run build -w @shutter-studio/web && npm run build -w @shutter-studio/server",
+    "lint": "npm run lint -w @shutter-studio/web"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2",
+    "concurrently": "^9.2.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs"
+}

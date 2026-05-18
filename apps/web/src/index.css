@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --ss-bg: #07020f;
+  --ss-bg2: #12001f;
+  --ss-purple: #b026ff;
+  --ss-purple2: #6d28ff;
+  --ss-cyan: #26f6ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 800px at 30% 10%, rgba(176, 38, 255, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 80% 20%, rgba(38, 246, 255, 0.10), transparent 55%),
+    radial-gradient(1100px 900px at 60% 90%, rgba(109, 40, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, var(--ss-bg), var(--ss-bg2));
+  color: rgba(255, 255, 255, 0.88);
+  overflow-x: hidden;
+}
+
+.ss-glow {
+  box-shadow:
+    0 0 0 1px rgba(176, 38, 255, 0.35) inset,
+    0 0 32px rgba(176, 38, 255, 0.25),
+    0 0 72px rgba(38, 246, 255, 0.06);
+}
+
+.ss-noise {
+  position: relative;
+}
+.ss-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
